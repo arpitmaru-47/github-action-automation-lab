@@ -36,8 +36,19 @@ jobs:
           flake8 app tests 
 
   test:
-    name: Run Automated Tests 
+    name: Test Python ${{ matrix.python-version }}
+
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false 
+
+      matrix:
+        python-version: 
+          - "3.11"
+          - "3.12"
+          - "3.13"
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -45,7 +56,7 @@ jobs:
       - name: Setup Python 
         uses: actions/setup-python@v5 
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
       - name: Install Dependencies
         run: |
@@ -55,7 +66,8 @@ jobs:
         run: |
           pytest -v 
 
-      - name: Generate Coverage Report 
+      - name: Generate Coverage 
+        if: matrix.python-version == "3.12"
         run: |
           pytest --cov=app --cov-report=term-missing
 
