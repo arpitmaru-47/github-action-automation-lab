@@ -72,6 +72,8 @@ jobs:
           with open(path) as file:
               sbom = json.load(file)
 
+          print('SBOM package versions:')
+
           for component in sbom.get('components', []):
               if component.get('name', '').lower() in ['msgpack', 'setuptools', 'urllib3']:
                   print(component.get('name'), component.get('version'))
