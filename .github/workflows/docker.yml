@@ -51,7 +51,7 @@ jobs:
           cache-to: type=gha,mode=max 
 
       - name: Scan Docker Image with Trivy 
-        uses: aquasecurity/trivy-actions@v.36.0
+        uses: aquasecurity/trivy-action@v.36.0
         with: 
           image-ref: ghcr.io/${{ github.reository }}:sha-${{ github.sha }}
           scanners: vuln 
