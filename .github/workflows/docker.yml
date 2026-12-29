@@ -60,19 +60,6 @@ jobs:
 
           docker run --rm "$IMAGE_REF" python -m pip check
 
-      - name: Inspect Embedded SBOM Files
-        env:
-          IMAGE_REF: ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
-        run: |
-          docker run --rm --entrypoint sh "$IMAGE_REF" -c '
-            echo "Searching for SBOM files..."
-            find / -type f \( \
-              -iname "*.spdx" -o \
-              -iname "*.spdx.json" -o \
-              -iname "*.cdx.json" -o \
-              -iname "*sbom*" \
-            \) -print 2>/dev/null
-          '
       - name: Inspect Pip SBOM
         env:
           IMAGE_REF: ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
