@@ -59,7 +59,7 @@ jobs:
           docker run --rm "$IMAGE_REF" python -m pip list
 
           docker run --rm "$IMAGE_REF" python -m pip check
-          
+
       - name: Inspect Embedded SBOM Files
         env:
           IMAGE_REF: ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
@@ -73,7 +73,25 @@ jobs:
               -iname "*sbom*" \
             \) -print 2>/dev/null
           '
+      - name: Inspect Pip SBOM
+        env:
+          IMAGE_REF: ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
+        run: |
+          docker run --rm --entrypoint python "$IMAGE_REF" -c "
+          import json
 
+          path = '/usr/local/lib/python3.13/site-packages/pip/_vendor/bom.cdx.json'
+
+          with open(path) as file:
+              sbom = json.load(file)
+
+          print('Packages listed in pip SBOM:')
+
+          for component in sbom.get('components', []):
+              name = component.get('name', '')
+              if name.lower() in ['msgpack', 'setuptools', 'urllib3']:
+                  print(name, component.get('version'))
+          "
       - name: Scan Docker Image with Trivy 
         uses: aquasecurity/trivy-action@v0.36.0
         with: 
