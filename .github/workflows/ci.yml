@@ -35,6 +35,22 @@ jobs:
         run: |
           flake8 app tests 
 
+      - name: Display Application Configuration
+        env:
+          APP_NAME: ${{ vars.APP_NAME }}
+          APP_ENV: ${{ vars.APP_ENV }}
+          LOG_LEVEL: ${{ vars.LOG_LEVEL }}
+          API_TOKEN: ${{ secrets.DEMO_API_TOKEN }}
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Environment: $APP_ENV"
+          echo "Log Level: $LOG_LEVEL"
+
+          if [ -n "$API_TOKEN" ]; then 
+            echo "API token is missing"
+            exit 1
+          fi
+
   test:
     name: Test Python ${{ matrix.python-version }}
 
