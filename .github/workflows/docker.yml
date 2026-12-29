@@ -50,15 +50,15 @@ jobs:
           cache-from type=gha:
           cache-to: type=gha,mode=max 
 
-      - name: Verify Docker Image Dependencies 
+      - name: Verify Docker Image Dependencies
+        env:
+          IMAGE_REF: ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
         run: |
-          docker run --rm \
-            ghcr.io$/{{ github.repository }}:sha-${{ github.sha }} \
-            python -m pip list 
+          echo "Checking image: $IMAGE_REF"
 
-          docker run --rm \
-            ghcr.io/${{ github.repository }}:sha-${{ github.sha }} \
-            python -m pip check
+          docker run --rm "$IMAGE_REF" python -m pip list
+
+          docker run --rm "$IMAGE_REF" python -m pip check
 
       - name: Scan Docker Image with Trivy 
         uses: aquasecurity/trivy-action@v0.36.0
