@@ -85,12 +85,9 @@ jobs:
           with open(path) as file:
               sbom = json.load(file)
 
-          print('Packages listed in pip SBOM:')
-
           for component in sbom.get('components', []):
-              name = component.get('name', '')
-              if name.lower() in ['msgpack', 'setuptools', 'urllib3']:
-                  print(name, component.get('version'))
+              if component.get('name', '').lower() in ['msgpack', 'setuptools', 'urllib3']:
+                  print(component.get('name'), component.get('version'))
           "
       - name: Scan Docker Image with Trivy 
         uses: aquasecurity/trivy-action@v0.36.0
