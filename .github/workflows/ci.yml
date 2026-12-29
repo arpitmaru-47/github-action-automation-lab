@@ -67,7 +67,7 @@ jobs:
           pytest -v 
 
       - name: Generate Coverage 
-        if: matrix.python-version == "3.12"
+        if: matrix.python-version == '3.12'
         run: |
           pytest --cov=app --cov-report=term-missing
 
