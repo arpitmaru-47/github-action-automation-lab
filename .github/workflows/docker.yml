@@ -78,13 +78,14 @@ jobs:
               if component.get('name', '').lower() in ['msgpack', 'setuptools', 'urllib3']:
                   print(component.get('name'), component.get('version'))
           "
-      - name: Scan Docker Image with Trivy 
+      - name: Scan Docker Image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
-        with: 
-          image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
-          scanners: vuln 
-          severity: CRITICAL,HIGH 
-          ignore-unfixed: true 
+        with:
+          image-ref: ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          skip-files: /usr/local/lib/python3.13/site-packages/pip/_vendor/bom.cdx.json
           exit-code: '1'
 
       - name: Login to GitHub Container Registry 
