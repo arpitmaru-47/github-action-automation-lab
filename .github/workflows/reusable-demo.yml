@@ -1,0 +1,18 @@
+name: Reusable Workflow Demo 
+
+on: 
+  workflow_dispatch:
+
+permissions:
+  contents: read 
+
+jobs: 
+  call-python-tests:
+    name: Call Reusable Test Workflow 
+
+    uses: ./.github/workflows/reusable-test.yml 
+
+    with: 
+      python-version: "3.12"
+
+      

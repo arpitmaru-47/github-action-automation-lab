@@ -1,0 +1,31 @@
+name: Reusable Python Tests 
+
+on: 
+  workflows_call:
+    inputs:
+      python-version: 
+        description: Python version to test 
+        required: flase 
+        type: string
+        default: "3.12"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest 
+
+    steps:
+      - name: Checkout Repository 
+        uses: actions/checkout@v4 
+
+      - name: Setup Python 
+        uses: actions/setup-python@v5 
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      - name: Install Dependencies 
+        run: |
+          pip install -r requirements-dev.txt 
+
+      - name: Run Tests 
+        run: |
+          pytest -v
