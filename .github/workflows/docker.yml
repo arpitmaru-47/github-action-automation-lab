@@ -53,7 +53,7 @@ jobs:
       - name: Verify Docker Image Dependencies 
         run: |
           docker run --rm \
-            ghcr.io${{ github.repository }}:sha-${{ github.sha }} \
+            ghcr.io$/{{ github.repository }}:sha-${{ github.sha }} \
             python -m pip list 
 
           docker run --rm \
