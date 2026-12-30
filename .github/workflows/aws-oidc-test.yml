@@ -26,7 +26,36 @@ jobs:
       - name: Verify AWS Role ARN
         run: |
           echo "Role ARN: ${{ vars.AWS_ROLE_ARN }}"
-      
+      - name: Inspect OIDC Token Claims
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import base64
+
+          url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          request_token = os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
+
+          url += "&audience=sts.amazonaws.com"
+
+          req = urllib.request.Request(
+              url,
+              headers={"Authorization": f"bearer {request_token}"}
+          )
+
+          with urllib.request.urlopen(req) as response:
+              jwt = json.loads(response.read())["value"]
+
+          payload = jwt.split(".")[1]
+          payload += "=" * (-len(payload) % 4)
+
+          claims = json.loads(base64.urlsafe_b64decode(payload))
+
+          for key in ["iss", "aud", "sub"]:
+              print(f"{key}: {claims.get(key)}")
+          PY
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
