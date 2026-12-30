@@ -22,7 +22,11 @@ jobs:
         run: |
           echo "Repository: $GITHUB_REPOSITORY"
           echo "Branch/Ref: $GITHUB_REF"
-          echo "Actor: $GITHUB_ACTOR"
+          echo "Actor: $GITHUB_ACTOR"      
+      - name: Verify AWS Role ARN
+        run: |
+          echo "Role ARN: ${{ vars.AWS_ROLE_ARN }}"
+      
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
