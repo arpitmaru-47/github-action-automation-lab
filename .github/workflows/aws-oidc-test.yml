@@ -1,0 +1,28 @@
+name: AWS OIDC Authentication Test 
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/aws-oidc-test.yml"
+
+permissions:
+  contents: read 
+  id-token: write 
+
+jobs: 
+  authenticate:
+    name: Authenticate with AWS 
+    runs-on: ubuntu-latest 
+
+    steps:
+      - name: Configure AWS Credentials@v4 
+        uses: aws-actions/configure-aws-credentials@v4 
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Verify AWS Identity 
+        run: |
+          aws sts get-caller-identity 
